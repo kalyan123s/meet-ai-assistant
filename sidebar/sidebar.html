@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet Assistant</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-left">
+      <div class="live-dot" id="liveDot"></div>
+      <span class="header-title">Meet Assistant</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+    <input
+      type="text"
+      id="userName"
+      placeholder="Your name..."
+      style="background:#22263a;border:1px solid #2e3250;border-radius:6px;color:#e8eaf6;font-size:11px;padding:4px 8px;width:90px;outline:none;"
+    />
+    <button class="close-btn" id="closeBtn">x</button>
+  </div>
+  </div>
+
+  <div class="panel" id="transcriptPanel">
+
+    <div class="panel-header">
+      <span class="panel-label">🎙 Live Transcript</span>
+      <div class="panel-actions">
+        <button class="pill-btn" id="startBtn">Start</button>
+        <button class="pill-btn danger" id="stopBtn" disabled>Stop</button>
+      </div>
+    </div>
+
+    <div class="transcript-box" id="transcriptBox">
+      <div class="empty-state" id="emptyState">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+        <p>Click <strong>Start</strong> to begin transcription</p>
+      </div>
+    </div>
+
+    <div class="panel-footer">
+      <button class="summarize-btn" id="summarizeBtn">📋 Summarize Meeting</button>
+    </div>
+
+  </div>
+
+  <div class="divider" id="divider">
+    <div class="divider-handle"></div>
+  </div>
+
+  <div class="panel" id="chatPanel">
+
+    <div class="panel-header">
+      <span class="panel-label">🤖 AI Assistant</span>
+      <div class="panel-actions">
+        <button class="pill-btn" id="clearBtn">Clear</button>
+      </div>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+      <div class="chat-msg assistant">
+        <div class="msg-label">AI Assistant</div>
+        <div class="msg-bubble">
+          Hi! I'll auto-answer questions from the transcript. You can also ask me anything below.
+        </div>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <textarea id="chatInput" placeholder="Ask anything..." rows="2"></textarea>
+      <button class="send-btn" id="sendBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>

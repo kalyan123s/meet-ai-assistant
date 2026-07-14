@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 220px;
+      padding: 16px;
+      font-family: 'Google Sans', sans-serif;
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .logo-dot {
+      width: 10px; height: 10px;
+      background: #4f8ef7;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+    }
+
+    .logo-text {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+      margin-bottom: 8px;
+    }
+
+    .btn-open {
+      background: #4f8ef7;
+      color: #fff;
+    }
+
+    .btn-open:hover { background: #3a7de8; transform: translateY(-1px); }
+
+    .btn-close {
+      background: rgba(255,255,255,0.08);
+      color: #ccc;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .btn-close:hover { background: rgba(255,255,255,0.14); }
+
+    .btn svg {
+      width: 16px; height: 16px;
+      flex-shrink: 0;
+    }
+
+    .status {
+      font-size: 11px;
+      color: #666;
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .status.active { color: #4caf50; }
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <div class="logo-dot"></div>
+    <span class="logo-text">Meet Assistant</span>
+  </div>
+
+  <button class="btn btn-open" id="openBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <line x1="15" y1="3" x2="15" y2="21"/>
+    </svg>
+    Open Sidebar
+  </button>
+
+  <button class="btn btn-close" id="closeBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+    Close Sidebar
+  </button>
+
+  <p class="status" id="status">Not on Google Meet</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
